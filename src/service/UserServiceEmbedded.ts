@@ -6,9 +6,9 @@ export class UserServiceEmbedded implements UserService{
 
     addUser(user: User): boolean {
         if(this.users.find(u => u.id === user.id))
-        return false;
+            return false;
         this.users.push(user);
-        return  true;
+        return true;
     }
 
     getAllUsers(): User[] {
@@ -16,17 +16,27 @@ export class UserServiceEmbedded implements UserService{
     }
 
     getUserById(userId: number): User {
-        throw "";
+        const user = this.users.find(u => u.id === userId);
+        if (!user) throw new Error("User not found");
+        return user;
     }
 
     removeUser(userId: number): User {
-        throw "";
+        const userIndex = this.users.findIndex(u => u.id === userId);
+        if (userIndex === -1) throw new Error("User not found");
+
+        const removedUser = this.users[userIndex];
+        this.users.splice(userIndex, 1);
+        return removedUser;
     }
 
     updateUser(userId: number, newName: string): boolean {
-        return false;
-    }
+        const user = this.users.find(u => u.id === userId);
+        if (!user) return false;
 
+        user.userName = newName;
+        return true;
+    }
 }
 
 export const userServiceEmbedded = new UserServiceEmbedded();

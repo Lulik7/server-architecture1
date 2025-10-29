@@ -3,7 +3,7 @@ import {PORT} from "./config/appConfig.js";
 import {appRouter} from "./routers/appRouter.js";
 import {myLogger} from "./utils/logger.js";
 
-export  const launchServer = () => {
+export const launchServer = () => {
 
     const server = createServer(async (req, res) => {
         await appRouter(req, res);
